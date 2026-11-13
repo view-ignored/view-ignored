@@ -14,6 +14,16 @@
 		"types": ["node", "bun"],
 		"module": "nodenext",
 		"moduleResolution": "nodenext",
+		"paths": {
+			"view-ignored": ["./index.ts"],
+			"view-ignored/scan": ["./scan.ts"],
+			"view-ignored/stream": ["./stream.ts"],
+			"view-ignored/browser": ["./browser.ts"],
+			"view-ignored/browser/scan": ["./browser_scan.ts"],
+			"view-ignored/browser/stream": ["./browser_stream.ts"],
+			"view-ignored/patterns": ["./patterns/index.ts"],
+			"view-ignored/target": ["./target.ts"]
+		},
 
 		// Other Outputs
 		"sourceMap": true,

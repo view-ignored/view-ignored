@@ -74,23 +74,20 @@
 			"types": "./out/patterns/index.d.ts",
 			"default": "./out/patterns/index.js"
 		},
-		"./targets": {
-			"types": "./out/targets/index.d.ts",
-			"default": "./out/targets/index.js"
+		"./target": {
+			"types": "./out/target.d.ts",
+			"default": "./out/target.js"
 		}
 	},
 	"publishConfig": {
 		"access": "public"
 	},
 	"scripts": {
-		"prerelease": "bun check && bun run test && bun run prod && bun run lint && bun run fmt --check && bun run ts-compat && bun run node-compat && bun publint --pack npm --strict && bun run badges --check",
+		"prerelease": "bun check && bun run test && bun run prod && bun run lint && bun run fmt --check && bun run ts-compat && bun run node-compat && bun publint --pack npm --strict",
 		"heap": "bun scripts/scanHeap.js --snapshot",
 		"heap:node": "node scripts/scanHeap.js --snapshot",
 		"cpu": "bun run --expose-gc --cpu-prof --cpu-prof-md --cpu-prof-name CPU.me scripts/scan.js",
 		"cpu:node": "node --expose-gc --cpu-prof --cpu-prof-name CPU.me.node.cpuprofile scripts/scan.js",
-		"bench": "bun scripts/bench.js",
-		"benchreadme": "bun scripts/benchreadme.js",
-		"size": "bun scripts/size.js",
 		"vign-diff": "bun scripts/vign-diff.ts",
 		"coverage": "bun run test --coverage --coverage-reporter=lcov",
 		"test": "TEST_NODEIGNORE=1 bun test --timeout 5000 src",
@@ -104,7 +101,6 @@
 		"test:packlist": "bun test src/test-npm-packlist/",
 		"test:wildmatch": "bun test src/test-wildmatch/git-wildmatch.test.ts",
 		"test:ignore": "TEST_NODEIGNORE=1 bun test src/test-wildmatch/node-ignore.test.ts",
-		"badges": "bun scripts/badges.js",
 		"lint": "bun run oxlint --type-aware",
 		"fmt": "bun run oxfmt",
 		"check": "bun tsc -p src --noEmit",
@@ -125,18 +121,15 @@
 		"zeptomatch": "^2.1.0"
 	},
 	"devDependencies": {
-		"@npmcli/arborist": "^10.0.3",
 		"@release-it/keep-a-changelog": "8.0.1",
 		"@types/bun": "1.4.2",
-		"@types/ignore-walk": "npm:@types/ignore-walk@^4.0.3",
 		"@types/node": "npm:@types/node@26.6.3",
 		"@types/node-22": "npm:@types/node@^22.20.4",
 		"@types/node-24": "npm:@types/node@^24.19.0",
+		"@view-ignored/target-git": "^0.1.0",
+		"@view-ignored/target-npm": "^0.1.0",
 		"bun-types": "1.4.2",
-		"ignore-walk": "latest",
 		"memfs": "4.79.0",
-		"mitata": "latest",
-		"npm-packlist": "^11.3.0",
 		"oxfmt": "0.71.0",
 		"oxlint": "1.86.0",
 		"oxlint-tsgolint": "7.0.2003",
@@ -145,6 +138,9 @@
 		"typescript": "npm:typescript@^7.0.2",
 		"typescript5": "npm:typescript@~5.7.3",
 		"typescript6": "npm:typescript@^6.0.3"
+	},
+	"overrides": {
+		"view-ignored": "link:."
 	},
 	"engines": {
 		"node": ">=22"

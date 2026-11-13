@@ -41,7 +41,7 @@ jobs:
 
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: "1.4.0"
+          bun-version: "latest"
 
       - uses: actions/setup-node@v6
         with:
@@ -50,6 +50,9 @@ jobs:
 
       - name: Bun install
         run: bun install
+
+      - name: Build view-ignored
+        run: bun run prod
 
       - name: Run release
         run: |

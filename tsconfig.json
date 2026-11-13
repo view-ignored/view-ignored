@@ -1,0 +1,14 @@
+{
+	"compilerOptions": {
+		"paths": {
+			"view-ignored": ["./src/index.ts"],
+			"view-ignored/scan": ["./src/scan.ts"],
+			"view-ignored/stream": ["./src/stream.ts"],
+			"view-ignored/browser": ["./src/browser.ts"],
+			"view-ignored/browser/scan": ["./src/browser_scan.ts"],
+			"view-ignored/browser/stream": ["./src/browser_stream.ts"],
+			"view-ignored/patterns": ["./src/patterns/index.ts"],
+			"view-ignored/target": ["./src/target.ts"]
+		}
+	}
+}
